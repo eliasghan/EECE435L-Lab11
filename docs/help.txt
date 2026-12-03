@@ -1,0 +1,19 @@
+helloworld - Help
+=================
+
+SYNOPSIS
+    helloworld
+
+DESCRIPTION
+    Prints "Hello, World from Elias_Ghanem!" to standard output and exits.
+
+OPTIONS
+    None.
+
+EXIT STATUS
+    0  on success.
+
+FILES
+    Windows: C:\Program Files\HelloWorld_Elias_Ghanem\
+    Linux:   /usr/local/bin/helloworld
+             /usr/share/doc/helloworld/

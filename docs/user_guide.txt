@@ -1,0 +1,29 @@
+helloworld - User Guide
+=======================
+
+Author: Elias Ghanem
+Version: 1.0
+
+Description
+-----------
+helloworld is a minimal console application that prints a greeting:
+
+    Hello, World from Elias_Ghanem!
+
+Usage
+-----
+Linux (installed from the .deb or .rpm package):
+
+    helloworld
+
+Windows (installed from the .msi package):
+
+    Start Menu > Hello World Elias Ghanem > Hello World
+    or run "C:\Program Files\HelloWorld_Elias_Ghanem\helloworld.exe"
+
+Uninstalling
+------------
+Linux (DEB):  sudo dpkg -r helloworld
+Linux (RPM):  sudo rpm -e helloworld
+Windows:      Settings > Apps > Installed apps > Hello World Elias Ghanem > Uninstall
+              or: msiexec /x helloworld_elias_ghanem.msi

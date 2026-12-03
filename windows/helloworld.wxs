@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="Hello World Elias Ghanem"
+           Language="1033"
+           Version="1.0.0"
+           Manufacturer="Elias Ghanem"
+           UpgradeCode="4CF61D0C-9BBA-4793-BE0B-80760E8E35C7">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Description="Hello World installer by Elias Ghanem"
+             Comments="EECE 435L Lab 11"
+             Manufacturer="Elias Ghanem" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Property Id="ARPCONTACT" Value="Elias Ghanem" />
+    <Property Id="ARPCOMMENTS" Value="Prints Hello, World from Elias_Ghanem!" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="HelloWorld_Elias_Ghanem">
+          <Directory Id="DOCSFOLDER" Name="docs" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="AppMenuFolder" Name="Hello World Elias Ghanem" />
+      </Directory>
+    </Directory>
+
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="*" Win64="yes">
+        <File Id="HelloWorldExe" Source="helloworld.exe" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DOCSFOLDER">
+      <Component Id="ReadmeFile" Guid="*" Win64="yes">
+        <File Id="ReadmeMd" Source="..\docs\README.md" KeyPath="yes" />
+      </Component>
+      <Component Id="HelpFile" Guid="*" Win64="yes">
+        <File Id="HelpTxt" Source="..\docs\help.txt" KeyPath="yes" />
+      </Component>
+      <Component Id="UserGuideFile" Guid="*" Win64="yes">
+        <File Id="UserGuideTxt" Source="..\docs\user_guide.txt" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="AppMenuFolder">
+      <Component Id="StartMenuShortcuts" Guid="*" Win64="yes">
+        <Shortcut Id="HelloWorldShortcut"
+                  Name="Hello World"
+                  Target="[INSTALLFOLDER]helloworld.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <Shortcut Id="UserGuideShortcut"
+                  Name="User Guide"
+                  Target="[DOCSFOLDER]user_guide.txt" />
+        <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\EliasGhanem\HelloWorld"
+                       Name="installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="MainFeature" Title="Hello World Application" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="StartMenuShortcuts" />
+    </Feature>
+
+    <Feature Id="DocsFeature" Title="Documentation" Level="1">
+      <ComponentRef Id="ReadmeFile" />
+      <ComponentRef Id="HelpFile" />
+      <ComponentRef Id="UserGuideFile" />
+    </Feature>
+  </Product>
+</Wix>

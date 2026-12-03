@@ -1,0 +1,4 @@
+windows/helloworld.exe
+*.wixobj
+*.wixpdb
+build/
