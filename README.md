@@ -129,3 +129,24 @@ helloworld
 `License`), the source tarball, the `%prep` step (unpack), the `%build` step (compile with `gcc`),
 the `%install` step (copy files into the build root), the `%files` list (the paths owned by the
 package) and the `%changelog`.
+
+## Screenshots
+
+### MSI package creation (WiX Toolset)
+![MSI build](screenshots/01_msi_build_wix.png)
+
+### MSI metadata
+![MSI properties and features](screenshots/02_msi_metadata_properties.png)
+![MSI components, directories and files](screenshots/03_msi_metadata_components_files.png)
+
+### MSI installation and running the application
+![MSI install and run](screenshots/04_msi_install_and_run.png)
+
+### Installed in Control Panel (Programs and Features)
+![Programs and Features](screenshots/05_msi_programs_and_features.png)
+
+### DEB package creation (`dpkg -b`) and metadata
+![DEB build](screenshots/06_deb_build_dpkg_b.png)
+
+### DEB installation, `dpkg -l`, `apt list --installed` and running the application
+![DEB install and run](screenshots/07_deb_install_dpkg_l_run.png)
